@@ -6,6 +6,8 @@ Built for **LPH YHTB** (Yayasan Halal Toyyib Barokah), Indonesia. The UI is in B
 
 > The AI output and the report support auditors. They are **not** a halal certificate: halal status is still decided by a field audit and a fatwa session.
 
+![AI pre-assessment result for a client submission](docs/screenshots/03-client-ai-result.png)
+
 ## How it works
 
 ```
@@ -21,6 +23,25 @@ Client uploads documents ──► AI (Qwen) runs the pre-assessment ──► A
 | **Client** (business) | Submits documents for a scheme, follows progress, sees the AI simulation, adds documents, re-runs the simulation, and reads the report once it is published. |
 
 Clients only see their own submissions, auditor notes become visible only after publication, and published reports are immutable.
+
+## Screenshots
+
+Captured in demo mode with the sample documents (a fictional business). The UI is in Bahasa Indonesia.
+
+| | |
+|---|---|
+| **Client: submit documents**<br>Pick a scheme and upload PDF/DOCX/TXT files. | **Client: AI pre-assessment**<br>Per-item status, finding and evidence documents. |
+| ![Client submission form](docs/screenshots/02-client-submit.png) | ![AI result](docs/screenshots/03-client-ai-result.png) |
+| **Auditor: review queue**<br>Submissions with AI score and status. | **Auditor: verify each item**<br>Pre-filled from the AI, editable by the auditor. |
+| ![Auditor queue](docs/screenshots/04-auditor-queue.png) | ![Auditor review form](docs/screenshots/05-auditor-review.png) |
+| **Published report**<br>Numbered, AI vs. auditor status, printable to PDF. | **Admin: reference library**<br>Upload and index the files the AI relies on. |
+| ![Published report](docs/screenshots/06-report.png) | ![Admin reference files](docs/screenshots/07-admin-references.png) |
+
+<details>
+<summary>Sign-in page</summary>
+
+![Sign-in page with demo accounts](docs/screenshots/01-login.png)
+</details>
 
 ## Features
 
