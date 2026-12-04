@@ -1,0 +1,26 @@
+LPH YHTB v2.0 - Platform pra-asesmen halal (admin, auditor, klien) dengan AI Qwen
+
+CARA MENJALANKAN (Mac / Windows / Linux)
+1. Pasang Node.js versi 20 atau lebih baru: https://nodejs.org
+2. Ekstrak zip ini.
+3. Coba dulu TANPA kunci AI (mode simulasi):
+   - Mac: klik dua kali "Mulai-Simulasi.command"
+     (bila diblokir: klik kanan > Open, atau jalankan di Terminal: chmod +x *.command)
+   - Windows/Linux: buka terminal di folder "app", lalu jalankan:
+       npm install
+       npm run mock-sim
+     lalu buka http://127.0.0.1:3030
+4. Masuk dengan akun contoh:
+     admin / admin123      (unggah berkas referensi, kelola pengguna)
+     auditor / auditor123  (tinjau pra-asesmen, terbitkan laporan)
+     klien / klien123      (unggah dokumen, simulasi pra-asesmen)
+   Contoh dokumen klien ada di app/test/contoh.
+
+MEMAKAI QWEN SUNGGUHAN
+1. Salin app/.env.example menjadi app/.env
+2. Isi DASHSCOPE_API_KEY (Alibaba Cloud Model Studio), atau atur Qwen lokal lewat Ollama (lihat PANDUAN.md).
+3. Mac: klik dua kali "Mulai-LPH-YHTB.command". Lainnya: di folder app jalankan "npm install" lalu "npm start".
+4. Buka http://127.0.0.1:3000
+
+Pertama kali dijalankan, internet dibutuhkan untuk "npm install".
+Ganti sandi akun contoh sebelum dipakai sungguhan. Panduan lengkap: PANDUAN.md

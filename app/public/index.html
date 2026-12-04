@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LPH YHTB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#F3F7F4; --surface:#FFFFFF; --surface-2:#F6FAF7; --ink:#10261A; --muted:#55685C; --line:#D5E2D9;
+  --accent:#0E6B3A; --accent-ink:#FFFFFF; --accent-soft:#E4F2E9; --gold:#A87B14; --gold-soft:#FBF3DF;
+  --ok:#137A3E; --ok-soft:#E3F4E9; --warn:#A35A00; --warn-soft:#FDF1DE; --crit:#B42318; --crit-soft:#FDE8E6; --info:#1D5FA8; --info-soft:#E7F0FB;
+  --f-ui:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:14.5px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.mono{font-family:var(--f-mono);font-size:.85em;font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance}
+h1{font-size:1.5rem;font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.05rem;font-weight:700}
+h3{font-size:.95rem;font-weight:700}
+p{margin:0}
+/* Login */
+.login{min-height:100%;display:grid;place-items:center;padding:24px 16px}
+.login-card{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px;border-top:5px solid var(--accent)}
+.demo{display:flex;flex-direction:column;gap:6px}
+.demo button{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:8px 10px;text-align:left}
+.demo button:hover{border-color:var(--accent)}
+/* Shell */
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100%}
+.side{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:20px;padding:22px 14px;position:sticky;top:0;height:100vh;height:100dvh;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.brand svg{width:38px;height:38px;flex:none}
+.brand b{display:block;font-size:1.02rem;color:var(--accent);letter-spacing:.02em}
+.brand small{display:block;color:var(--muted);font-size:.72rem}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem}
+.nav a:hover{background:var(--surface-2)}
+.nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:700;box-shadow:inset 3px 0 0 var(--accent)}
+.nav svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav .badge{margin-left:auto;background:var(--warn);color:#fff;font-size:.7rem;font-weight:800;border-radius:99px;padding:0 7px}
+.side-foot{margin-top:auto;font-size:.76rem;color:var(--muted);padding:0 8px;display:flex;flex-direction:column;gap:6px}
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{border-top:4px solid var(--accent);display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(24px,env(safe-area-inset-right,0px)) 10px max(24px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--surface)}
+.topbar .stats{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.topbar .stats b{color:var(--ink)}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:.84rem}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:.8rem}
+.who small{display:block;color:var(--muted);font-size:.74rem;line-height:1.2}
+.content{padding:24px max(24px,env(safe-area-inset-right,0px)) 48px max(24px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:20px;max-width:1140px;width:100%}
+.page-head{display:flex;flex-direction:column;gap:4px}
+.page-head .row{justify-content:space-between}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);max-width:72ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.p-ok{color:var(--ok);background:var(--ok-soft)} .p-warn{color:var(--warn);background:var(--warn-soft)}
+.p-crit{color:var(--crit);background:var(--crit-soft)} .p-info{color:var(--info);background:var(--info-soft)}
+.p-mute{color:var(--muted);background:var(--surface-2);border:1px solid var(--line)}
+.p-gold{color:var(--gold);background:var(--gold-soft)}
+select,input[type=text],input[type=search],input[type=password],textarea{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+textarea{resize:vertical}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:.84rem;font-weight:600}
+label.f small{font-weight:400;color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi span{font-size:.8rem;color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 13px;font-weight:600;font-size:.86rem;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.1);color:var(--accent-ink)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.sm{padding:4px 9px;font-size:.78rem}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.87rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.71rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);font-weight:700}
+tr:last-child td{border-bottom:0}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--surface-2)}
+.empty{color:var(--muted);text-align:center;padding:26px 10px;font-size:.9rem}
+.note{font-size:.84rem;color:var(--muted);background:var(--surface-2);border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
+.err{color:var(--crit);background:var(--crit-soft);border-radius:8px;padding:9px 12px;font-size:.88rem}
+.okmsg{color:var(--ok);background:var(--ok-soft);border-radius:8px;padding:9px 12px;font-size:.88rem}
+.file{font-size:.8rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 8px;display:inline-flex;gap:6px;align-items:center;text-decoration:none;color:var(--ink)}
+a.file:hover{border-color:var(--accent);color:var(--accent)}
+.files{display:flex;flex-wrap:wrap;gap:6px}
+/* Chat */
+.chat{display:flex;flex-direction:column;min-height:60vh}
+.msgs{display:flex;flex-direction:column;gap:14px;flex:1;padding:4px 2px 14px}
+.msg{max-width:86%;border-radius:12px;padding:11px 14px;overflow-wrap:anywhere}
+.msg.user{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.bot p+p,.msg.bot ul,.msg.bot ol{margin-top:8px}
+.msg.bot ul,.msg.bot ol{padding-left:20px;margin-bottom:0}
+.cite{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;margin:0 1px;border-radius:5px;background:var(--accent-soft);color:var(--accent);font-size:.7rem;font-weight:800;vertical-align:1px;border:0;cursor:pointer}
+.msg .meta{margin-top:9px;font-size:.74rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.srcs{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.src{font-size:.8rem;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--surface)}
+.src b{color:var(--accent)}
+.src.hl{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.composer{display:flex;gap:10px;align-items:flex-end;border-top:1px solid var(--line);padding-top:14px}
+.composer textarea{min-height:46px;max-height:180px}
+.suggest{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;font-size:.82rem;font-weight:600;text-align:left}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.typing{display:inline-flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
+/* Search */
+.hit{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.hit-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem}
+.hit-head b{color:var(--accent);font-size:.9rem}
+mark{background:var(--gold-soft);color:inherit;border-radius:3px;padding:0 2px}
+details summary{cursor:pointer;font-size:.8rem;color:var(--accent);font-weight:600}
+details pre{white-space:pre-wrap;font-family:var(--f-ui);font-size:.84rem;background:var(--surface-2);padding:10px;border-radius:8px;margin:6px 0 0}
+/* Pengajuan */
+.drop{border:2px dashed var(--line);border-radius:12px;padding:20px;text-align:center;color:var(--muted);background:var(--surface-2)}
+.drop.on{border-color:var(--accent);background:var(--accent-soft)}
+.progress{font-family:var(--f-mono);font-size:.78rem;background:#0F1E15;color:#CFE8D7;border-radius:10px;padding:12px;max-height:220px;overflow:auto;white-space:pre-wrap}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:2rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.bar{flex:1;height:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.steps{display:flex;gap:0;flex-wrap:wrap}
+.step{flex:1;min-width:120px;display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-top:3px solid var(--line);font-size:.8rem;color:var(--muted)}
+.step b{color:var(--ink);font-size:.84rem}
+.step.done{border-color:var(--accent)} .step.now{border-color:var(--gold)}
+.timeline{display:flex;flex-direction:column;gap:6px;font-size:.82rem}
+.timeline div{display:grid;grid-template-columns:130px 1fr;gap:10px}
+.timeline span{color:var(--muted)}
+.review td select{min-width:150px}
+.review td textarea{min-height:58px}
+/* Laporan */
+.report{background:#fff;border:1px solid var(--line);border-radius:12px;padding:40px 44px;display:flex;flex-direction:column;gap:18px;max-width:900px}
+.report header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:3px double var(--accent);padding-bottom:14px}
+.report h1{font-size:1.3rem}
+.report .kv{display:grid;grid-template-columns:200px 1fr;gap:4px 14px;font-size:.9rem}
+.report .kv dt{color:var(--muted)} .report .kv dd{margin:0;font-weight:600}
+.report table{min-width:0}
+.sign{display:flex;justify-content:flex-end}
+.sign div{text-align:center;min-width:220px;font-size:.88rem}
+.sign .space{height:64px}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto;flex-direction:row;align-items:center;flex-wrap:wrap;padding:12px 16px;gap:10px;border-right:0;border-bottom:1px solid var(--line)}
+  .nav{flex-direction:row;flex-wrap:wrap}
+  .nav a{padding:7px 9px;font-size:.84rem}
+  .side-foot{display:none}
+  .content,.topbar{padding-left:16px;padding-right:16px}
+  .grid-2,.grid-4{grid-template-columns:1fr 1fr}
+  .msg{max-width:100%}
+  .report{padding:22px 16px}
+  .report .kv{grid-template-columns:1fr}
+}
+@media print{
+  body{background:#fff}
+  .side,.topbar,.noprint{display:none!important}
+  .app{display:block}
+  .content{padding:0;max-width:none}
+  .report{border:0;padding:0;max-width:none}
+}
+</style>
+</head>
+<body>
+<!-- LOGIN -->
+<div class="login" id="loginView" hidden>
+  <form class="login-card" id="loginForm">
+    <div class="brand" style="padding:0">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0E6B3A"/><path d="M20 8l3.2 6.6 7.2 1-5.2 5.1 1.2 7.2L20 24.5l-6.4 3.4 1.2-7.2-5.2-5.1 7.2-1z" fill="#F2D27A"/></svg>
+      <div><b>LPH YHTB</b><small>Yayasan Halal Toyyib Barokah</small></div>
+    </div>
+    <div><h1>Masuk</h1><p class="lede">Platform pra-asesmen halal untuk klien, auditor, dan admin.</p></div>
+    <label class="f">Nama pengguna<input type="text" name="username" autocomplete="username" required></label>
+    <label class="f">Sandi<input type="password" name="password" autocomplete="current-password" required></label>
+    <div id="loginErr"></div>
+    <button class="btn primary" style="justify-content:center">Masuk</button>
+    <div class="demo"><span class="eyebrow">Akun contoh (klik untuk mengisi)</span>
+      <button type="button" data-u="admin" data-p="admin123"><span><b>Admin</b> · unggah referensi, kelola pengguna</span><span class="mono">admin</span></button>
+      <button type="button" data-u="auditor" data-p="auditor123"><span><b>Auditor</b> · tinjau pra-asesmen, terbitkan laporan</span><span class="mono">auditor</span></button>
+      <button type="button" data-u="klien" data-p="klien123"><span><b>Klien</b> · unggah dokumen, simulasi pra-asesmen</span><span class="mono">klien</span></button>
+    </div>
+  </form>
+</div>
+
+<!-- APP -->
+<div class="app" id="appView" hidden>
+  <aside class="side">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0E6B3A"/><path d="M20 8l3.2 6.6 7.2 1-5.2 5.1 1.2 7.2L20 24.5l-6.4 3.4 1.2-7.2-5.2-5.1 7.2-1z" fill="#F2D27A"/></svg>
+      <div><b>LPH YHTB</b><small>Yayasan Halal Toyyib Barokah</small></div>
+    </div>
+    <nav class="nav" id="nav" aria-label="Menu utama"></nav>
+    <div class="side-foot">
+      <span>Hasil AI adalah alat bantu. Keputusan halal tetap melalui audit dan sidang fatwa.</span>
+      <span class="mono">v2.0</span>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="stats" id="stats"></div>
+      <div class="who"><span class="avatar" id="avatar"></span><span><b id="whoName"></b><small id="whoRole"></small></span><button class="btn sm" id="logout">Keluar</button></div>
+    </header>
+    <main class="content" id="view"></main>
+  </div>
+</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=(s)=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(url,opt){const r=await fetch(url,opt);let j=null;try{j=await r.json()}catch(_){}if(r.status===401&&!url.includes("/login")){showLogin();throw new Error("Sesi berakhir. Silakan masuk lagi.")}if(!r.ok){const e=new Error((j&&j.galat)||("Server menjawab "+r.status));e.body=j;throw e}return j}
+const post=(url,body)=>api(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body||{})});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ME=null,SKEMA={},timer=null;
+const ROLE_LABEL={admin:"Admin",auditor:"Auditor",klien:"Klien"};
+const SK_LABEL={umum:"Umum",dokumen:"Kelengkapan dokumen",sjph:"SJPH"};
+const STATUS={terpenuhi:["Terpenuhi","p-ok"],sebagian:["Sebagian","p-warn"],belum_terpenuhi:["Belum terpenuhi","p-crit"],belum_ada_bukti:["Belum ada bukti","p-mute"],tidak_berlaku:["Tidak berlaku","p-info"]};
+const PSTAT={diproses:["Pra-asesmen AI berjalan","p-info"],menunggu_review:["Menunggu tinjauan auditor","p-warn"],ditinjau:["Sedang ditinjau auditor","p-gold"],laporan_terbit:["Laporan terbit","p-ok"],gagal:["Pra-asesmen gagal","p-crit"]};
+const REKOM={lanjut_audit_lapangan:"Dokumen memadai, lanjut ke audit lapangan",perlu_perbaikan_dokumen:"Perlu perbaikan / kelengkapan dokumen",ditolak:"Tidak dapat dilanjutkan"};
+const pill=(m,k)=>m[k]?`<span class="pill ${m[k][1]}">${m[k][0]}</span>`:"";
+const ICON={
+  home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+  plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  users:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+};
+const MENU={
+  klien:[["pengajuan","Pengajuan saya","home"],["ajukan","Ajukan pra-asesmen","plus"],["tanya","Tanya AI","chat"]],
+  auditor:[["pengajuan","Antrean pra-asesmen","list"],["tanya","Tanya AI","chat"],["cari","Pencarian referensi","search"]],
+  admin:[["referensi","Berkas referensi","book"],["pengguna","Pengguna","users"],["pengajuan","Semua pengajuan","list"],["log","Log & status AI","chart"],["tanya","Tanya AI","chat"],["cari","Pencarian","search"]],
+};
+
+/* ---------- Login ---------- */
+function showLogin(){ME=null;clearTimeout(timer);$("#view").innerHTML="";$("#appView").hidden=true;$("#loginView").hidden=false}
+$("#loginForm").addEventListener("submit",async e=>{e.preventDefault();$("#loginErr").innerHTML="";
+  try{ME=await post("/api/login",Object.fromEntries(new FormData(e.target)));e.target.reset();chatHist=[];picked=[];location.hash="#"+MENU[ME.peran][0][0];start()}catch(err){$("#loginErr").innerHTML=`<div class="err">${esc(err.message)}</div>`}});
+$(".demo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("#loginForm [name=username]").value=b.dataset.u;$("#loginForm [name=password]").value=b.dataset.p});
+// Keluar: hapus sesi di server, bersihkan semua data di layar, lalu kembali ke halaman masuk.
+async function doLogout(){try{await fetch("/api/logout",{method:"POST"})}catch(_){}
+  clearTimeout(timer);chatHist=[];picked=[];SKEMA={};$("#view").innerHTML="";$("#nav").innerHTML="";$("#stats").innerHTML="";
+  window.history.replaceState(null,"",location.pathname);showLogin();$("#loginForm [name=username]").focus()}
+$("#logout").addEventListener("click",doLogout);
+
+async function start(){
+  $("#loginView").hidden=true;$("#appView").hidden=false;
+  $("#whoName").textContent=ME.nama;$("#whoRole").textContent=ROLE_LABEL[ME.peran]+(ME.perusahaan?" · "+ME.perusahaan:"");
+  $("#avatar").textContent=ME.nama.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+  $("#nav").innerHTML=MENU[ME.peran].map(([k,l,i])=>`<a href="#${k}" data-page="${k}"><svg viewBox="0 0 24 24">${ICON[i]}</svg>${l}<span class="badge" data-badge="${k}" hidden></span></a>`).join("");
+  SKEMA=await api("/api/skema");route();loadStats();
+}
+async function loadStats(){try{const s=await api("/api/statistik");
+  const parts=ME.peran==="klien"?[[s.pengajuan,"pengajuan"],[s.laporan,"laporan terbit"]]:[[s.pengajuan,"pengajuan"],[s.menungguReview,"menunggu tinjauan"],[s.laporan,"laporan terbit"],[s.referensi,"berkas referensi aktif"]];
+  $("#stats").innerHTML=parts.map(([n,l])=>`<span><b>${n}</b> ${l}</span>`).join("");
+  const bd=$('[data-badge="pengajuan"]');if(bd&&ME.peran==="auditor"){bd.hidden=!s.menungguReview;bd.textContent=s.menungguReview}
+}catch(_){}}
+
+/* ---------- Router ---------- */
+function route(){clearTimeout(timer);if(!ME)return;
+  const [page,arg]=(location.hash.slice(1)||MENU[ME.peran][0][0]).split("/");
+  const allowed=MENU[ME.peran].map(m=>m[0]).concat(["p","laporan"]);
+  const pg=allowed.includes(page)?page:MENU[ME.peran][0][0];
+  $$(".nav a").forEach(a=>a.dataset.page===(pg==="p"||pg==="laporan"?"pengajuan":pg)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  ({pengajuan:vPengajuan,ajukan:vAjukan,p:vDetail,laporan:vLaporan,tanya:vTanya,cari:vCari,referensi:vReferensi,pengguna:vPengguna,log:vLog})[pg](arg);
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+const V=(html)=>{$("#view").innerHTML=html};
+const head=(eb,title,lede,right="")=>`<div class="page-head"><span class="eyebrow">${eb}</span><div class="row"><h1>${title}</h1>${right}</div>${lede?`<p class="lede">${lede}</p>`:""}</div>`;
+
+/* ---------- Daftar pengajuan ---------- */
+async function vPengajuan(){
+  const k=ME.peran==="klien",a=ME.peran==="auditor";
+  V(head(k?"Klien":a?"Auditor":"Admin",k?"Pengajuan saya":a?"Antrean pra-asesmen":"Semua pengajuan",
+    k?"Status setiap pengajuan pra-asesmen Anda. Laporan dapat dilihat setelah auditor menerbitkannya.":a?"Pengajuan klien yang sudah dianalisis AI. Buka satu pengajuan untuk memverifikasi tiap butir dan menerbitkan laporan.":"Pemantauan seluruh pengajuan klien (hanya baca).",
+    k?`<a class="btn primary" href="#ajukan">+ Ajukan pra-asesmen</a>`:"")+`<div class="panel"><div class="table-wrap"><table><thead><tr><th>No. pengajuan</th>${k?"":"<th>Klien</th>"}<th>Pelaku usaha / produk</th><th>Skema</th><th>Skor AI</th><th>Status</th><th>Diajukan</th></tr></thead><tbody id="pBody"><tr><td colspan="7" class="empty">Memuat…</td></tr></tbody></table></div></div>`);
+  const rows=await api("/api/pengajuan");
+  $("#pBody").innerHTML=rows.length?rows.map(p=>`<tr class="click" data-id="${p.id}"><td class="mono"><b>${esc(p.id)}</b>${p.nomorLaporan?`<br><small>${esc(p.nomorLaporan)}</small>`:""}</td>${k?"":`<td>${esc(p.klien)}</td>`}<td><b>${esc(p.pelakuUsaha)}</b><br><small style="color:var(--muted)">${esc(p.produk||"-")} · ${p.jumlahBerkas} dokumen</small></td><td>${esc(p.skemaLabel)}</td><td class="mono">${p.skorAI==null?"-":p.skorAI+"%"}</td><td>${pill(PSTAT,p.status)}${p.auditor?`<br><small style="color:var(--muted)">${esc(p.auditor)}</small>`:""}</td><td class="mono">${esc(p.dibuat)}</td></tr>`).join(""):`<tr><td colspan="7" class="empty">${k?'Belum ada pengajuan. <a href="#ajukan">Ajukan pra-asesmen pertama Anda.</a>':"Belum ada pengajuan."}</td></tr>`;
+  $("#pBody").onclick=e=>{const r=e.target.closest("tr[data-id]");if(r)location.hash="#p/"+r.dataset.id};
+  if(rows.some(p=>p.status==="diproses"))timer=setTimeout(vPengajuan,2000);
+}
+
+/* ---------- Klien: ajukan ---------- */
+let picked=[];
+function vAjukan(){picked=[];
+  V(head("Klien","Ajukan pra-asesmen","Unggah dokumen pendaftaran atau manual SJPH. AI (Qwen) langsung menjalankan simulasi pra-asesmen per butir, lalu hasilnya diteruskan ke auditor untuk ditinjau.")+`
+  <form class="panel" id="ajuForm">
+    <div class="grid-2">
+      <label class="f">Pelaku usaha<input type="text" name="pelakuUsaha" value="${esc(ME.perusahaan||ME.nama)}" required></label>
+      <label class="f"><span>Produk <small>(opsional)</small></span><input type="text" name="produk" placeholder="mis. keripik singkong, nastar"></label>
+    </div>
+    <label class="f">Skema pra-asesmen<select name="skema" id="skSel">${Object.entries(SKEMA).map(([k,v])=>`<option value="${k}">${esc(v.label)} (${v.butir.length} butir)</option>`).join("")}</select><small id="skKet"></small></label>
+    <details><summary>Lihat butir yang dinilai</summary><div id="skButir" style="margin-top:8px"></div></details>
+    <div class="drop" id="drop">Seret berkas ke sini atau <button type="button" class="btn sm" id="pick">pilih berkas</button><br><small>PDF, DOCX, TXT, MD, CSV · maks. 20 berkas, 25 MB per berkas</small><input type="file" id="fileIn" multiple accept=".pdf,.docx,.txt,.md,.csv" hidden></div>
+    <div class="files" id="fileList"></div>
+    <div id="ajuMsg"></div>
+    <div class="row"><button class="btn primary" id="ajuGo">Unggah &amp; jalankan simulasi pra-asesmen</button></div>
+  </form>`);
+  const ket=()=>{const s=SKEMA[$("#skSel").value];$("#skKet").textContent=s.keterangan;$("#skButir").innerHTML=`<ol style="margin:0;padding-left:20px;font-size:.86rem">${s.butir.map(b=>`<li><b>${esc(b.kode)} ${esc(b.judul)}</b>: <span style="color:var(--muted)">${esc(b.persyaratan)}</span></li>`).join("")}</ol>`};
+  $("#skSel").onchange=ket;ket();
+  $("#pick").onclick=()=>$("#fileIn").click();
+  $("#fileIn").onchange=e=>{setFiles([...e.target.files]);e.target.value=""};
+  const drop=$("#drop");["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("on")}));
+  ["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("on")}));
+  drop.addEventListener("drop",e=>setFiles([...e.dataTransfer.files]));
+  $("#fileList").onclick=e=>{const b=e.target.closest("[data-rm]");if(b){picked.splice(+b.dataset.rm,1);setFiles([])}};
+  $("#ajuForm").onsubmit=async e=>{e.preventDefault();if(!picked.length){$("#ajuMsg").innerHTML='<div class="err">Pilih minimal satu dokumen.</div>';return}
+    const fd=new FormData(e.target);picked.forEach(f=>fd.append("berkas",f,f.name));$("#ajuGo").disabled=true;$("#ajuMsg").innerHTML='<p class="note">Mengunggah…</p>';
+    try{const {id}=await api("/api/pengajuan",{method:"POST",body:fd});location.hash="#p/"+id;loadStats()}catch(err){$("#ajuMsg").innerHTML=`<div class="err">${esc(err.message)}</div>`;$("#ajuGo").disabled=false}};
+}
+function setFiles(list){picked=[...picked,...list].slice(0,20);$("#fileList").innerHTML=picked.map((f,i)=>`<span class="file">${esc(f.name)} <button type="button" class="btn sm" data-rm="${i}" aria-label="Hapus">×</button></span>`).join("")}
+
+/* ---------- Detail pengajuan ---------- */
+function stepsHtml(p){const order=["unggah","ai","review","laporan"];const cur=p.status==="diproses"||p.status==="gagal"?"ai":p.status==="menunggu_review"||p.status==="ditinjau"?"review":"laporan";
+  const lab={unggah:["Dokumen diunggah","Klien"],ai:["Pra-asesmen AI","Qwen"],review:["Tinjauan auditor","Auditor"],laporan:["Laporan terbit","Auditor"]};
+  const ci=order.indexOf(cur),done=p.status==="laporan_terbit";
+  return `<div class="steps">${order.map((s,i)=>`<div class="step ${i<ci||done?"done":i===ci?"now":""}"><b>${i+1}. ${lab[s][0]}</b><span>${lab[s][1]}</span></div>`).join("")}</div>`}
+function aiHtml(p){const ai=p.ai||{};if(p.status==="diproses")return `<h2>Pra-asesmen AI sedang berjalan</h2><div class="progress">${esc((ai.progres||[]).join("\n"))}</div>`;
+  if(ai.galat)return `<h2>Pra-asesmen AI gagal</h2><div class="err">${esc(ai.galat)}</div>${ai.progres?.length?`<div class="progress">${esc(ai.progres.join("\n"))}</div>`:""}`;
+  if(!ai.hasil)return '<p class="empty">Belum ada hasil.</p>';
+  const docs=Object.fromEntries(p.berkas.map(d=>[d.id,d.nama])),by=Object.fromEntries(p.butir.map(b=>[b.kode,b]));const count=s=>ai.hasil.filter(h=>h.status===s).length;
+  return `<div class="panel-head"><div><span class="eyebrow">Simulasi pra-asesmen AI</span><h2>Hasil analisis dokumen</h2></div><span style="font-size:.8rem;color:var(--muted)">Dijawab oleh <b>${esc(ai.dijawabOleh)}</b> · ${esc(ai.selesai||"")} · ${ai.durasi} dtk</span></div>
+  <div class="score"><span class="big">${ai.skor}%</span><div style="flex:1"><div class="bar"><i style="width:${ai.skor}%"></i></div><div class="row" style="margin-top:6px;gap:8px">${["terpenuhi","sebagian","belum_terpenuhi","belum_ada_bukti"].map(k=>`<span class="pill ${STATUS[k][1]}">${STATUS[k][0]}: ${count(k)}</span>`).join("")}</div></div></div>
+  ${ai.dipangkas?'<p class="note">Dokumen panjang: AI hanya membaca bagian yang paling relevan untuk tiap butir.</p>':""}
+  <div class="table-wrap"><table><thead><tr><th>Butir</th><th>Status AI</th><th>Temuan AI</th><th>Bukti</th></tr></thead><tbody>${ai.hasil.map(h=>`<tr><td><b class="mono">${esc(h.kode)}</b><br>${esc(by[h.kode]?.judul)}</td><td>${pill(STATUS,h.status)}</td><td>${esc(h.temuan)}</td><td>${h.bukti.map(b=>`<span class="file">${esc(docs[b]||b)}</span>`).join(" ")||"-"}</td></tr>`).join("")}</tbody></table></div>
+  <h3>Bahan yang perlu diverifikasi auditor</h3>${bahanHtml(ai.bahanKritis,docs)}`}
+function bahanHtml(list,docs){return list?.length?`<div class="table-wrap"><table><thead><tr><th>Bahan</th><th>Alasan titik kritis</th><th>Disebut di</th></tr></thead><tbody>${list.map(b=>`<tr><td><b>${esc(b.bahan)}</b></td><td>${esc(b.alasan)}</td><td>${esc(docs[b.dokumen]||"-")}</td></tr>`).join("")}</tbody></table></div>`:'<p class="empty">AI tidak menandai bahan kritis.</p>'}
+
+async function vDetail(id){
+  let p;try{p=await api("/api/pengajuan/"+encodeURIComponent(id))}catch(e){V(`<div class="err">${esc(e.message)}</div>`);return}
+  const k=ME.peran==="klien",a=ME.peran==="auditor",locked=p.status==="laporan_terbit";
+  V(`<div class="noprint"><a href="#pengajuan" style="font-size:.86rem;font-weight:600;text-decoration:none">← ${k?"Pengajuan saya":a?"Antrean":"Semua pengajuan"}</a></div>`+
+  head(`Pengajuan ${esc(p.id)}`,esc(p.pelakuUsaha),`${esc(p.skemaLabel)}${p.produk?" · Produk: "+esc(p.produk):""} · Klien: ${esc(p.klien)} · Diajukan ${esc(p.dibuat)}`,
+    `<span class="row">${pill(PSTAT,p.status)}${p.laporan?`<a class="btn gold" href="#laporan/${encodeURIComponent(p.id)}">Lihat laporan</a>`:""}</span>`)+
+  `<div class="panel">${stepsHtml(p)}</div>
+  <div class="panel"><div class="panel-head"><h2>Dokumen klien (${p.berkas.length})</h2>${k&&!locked?`<span class="row"><button class="btn sm" id="addDoc">+ Tambah dokumen</button>${p.status!=="diproses"?'<button class="btn sm" id="rerun">Jalankan ulang simulasi</button>':""}</span>`:a&&!locked&&p.status!=="diproses"?'<button class="btn sm" id="rerun">Jalankan ulang AI</button>':""}</div>
+    <div class="files">${p.berkas.map(b=>`<a class="file" href="/api/pengajuan/${encodeURIComponent(p.id)}/berkas/${b.id}" download><span class="mono">${b.id}</span> ${esc(b.nama)}</a>`).join("")}</div><input type="file" id="addIn" multiple accept=".pdf,.docx,.txt,.md,.csv" hidden><div id="docMsg"></div></div>
+  <div class="panel" id="aiPanel">${aiHtml(p)}</div>
+  ${a&&p.ai?.hasil&&!locked?reviewForm(p):""}
+  ${k&&!locked&&p.ai?.hasil?'<p class="note">Hasil di atas adalah simulasi AI. Auditor LPH YHTB akan meninjau dan memverifikasi setiap butir sebelum laporan diterbitkan. Anda dapat menambah dokumen lalu menjalankan ulang simulasi selama laporan belum terbit.</p>':""}
+  ${p.review&&locked?`<div class="panel"><h2>Kesimpulan auditor</h2><p><b>${esc(REKOM[p.review.rekomendasi]||"-")}</b></p>${p.review.catatanUmum?`<p>${esc(p.review.catatanUmum)}</p>`:""}<p style="font-size:.82rem;color:var(--muted)">Ditinjau oleh ${esc(p.review.auditorNama)} · Laporan ${esc(p.laporan.nomor)} terbit ${esc(p.laporan.terbit)}</p></div>`:""}
+  <div class="panel"><h2>Riwayat</h2><div class="timeline">${[...p.riwayat].reverse().map(r=>`<div><span class="mono">${esc(r.w)}</span><p><b>${esc(r.oleh)}</b> · ${esc(r.aksi)}</p></div>`).join("")}</div></div>`);
+  $("#rerun")&&($("#rerun").onclick=async()=>{try{await post(`/api/pengajuan/${encodeURIComponent(p.id)}/jalankan`);vDetail(id)}catch(e){$("#docMsg").innerHTML=`<div class="err">${esc(e.message)}</div>`}});
+  $("#addDoc")&&($("#addDoc").onclick=()=>$("#addIn").click());
+  $("#addIn").onchange=async e=>{const fd=new FormData();[...e.target.files].forEach(f=>fd.append("berkas",f,f.name));if(![...fd].length)return;
+    try{await api(`/api/pengajuan/${encodeURIComponent(p.id)}/berkas`,{method:"POST",body:fd});vDetail(id)}catch(err){$("#docMsg").innerHTML=`<div class="err">${esc(err.message)}</div>`}};
+  $("#revForm")&&bindReview(p);
+  if(p.status==="diproses")timer=setTimeout(()=>vDetail(id),1500);else loadStats();
+}
+
+/* ---------- Auditor: tinjauan ---------- */
+function reviewForm(p){const rv=p.review||{butir:{}};const ai=Object.fromEntries((p.ai.hasil||[]).map(h=>[h.kode,h]));
+  return `<form class="panel review" id="revForm"><div class="panel-head"><div><span class="eyebrow">Auditor</span><h2>Verifikasi per butir</h2></div>${rv.diperbarui?`<small style="color:var(--muted)">Draf tersimpan ${esc(rv.diperbarui)}</small>`:""}</div>
+  <p class="note">Status dan catatan sudah diisi dari hasil AI. Sesuaikan setelah Anda memeriksa dokumen buktinya.</p>
+  <div class="table-wrap"><table><thead><tr><th style="width:24%">Butir</th><th style="width:18%">Status AI</th><th style="width:20%">Status auditor</th><th>Catatan auditor</th></tr></thead><tbody>
+  ${p.butir.map(b=>{const cur=rv.butir?.[b.kode]||{status:ai[b.kode]?.status,catatan:ai[b.kode]?.temuan};return `<tr><td><b class="mono">${esc(b.kode)}</b><br>${esc(b.judul)}</td><td>${pill(STATUS,ai[b.kode]?.status)}</td><td><select name="st_${b.kode}">${Object.entries(STATUS).map(([k,[l]])=>`<option value="${k}" ${cur.status===k?"selected":""}>${l}</option>`).join("")}</select></td><td><textarea name="ct_${b.kode}">${esc(cur.catatan||"")}</textarea></td></tr>`}).join("")}
+  </tbody></table></div>
+  <label class="f">Catatan bahan kritis<textarea name="bahanCatatan" rows="2" placeholder="mis. Gelatin: minta sertifikat halal pemasok sebelum audit lapangan.">${esc(rv.bahanCatatan||"")}</textarea></label>
+  <label class="f">Catatan umum auditor<textarea name="catatanUmum" rows="3">${esc(rv.catatanUmum||"")}</textarea></label>
+  <label class="f">Rekomendasi<select name="rekomendasi"><option value="">Pilih rekomendasi…</option>${Object.entries(REKOM).map(([k,l])=>`<option value="${k}" ${rv.rekomendasi===k?"selected":""}>${l}</option>`).join("")}</select></label>
+  <div id="revMsg"></div>
+  <div class="row"><button class="btn" type="button" id="saveDraft">Simpan draf</button><button class="btn gold" type="button" id="publish">Terbitkan laporan</button><span style="font-size:.8rem;color:var(--muted)">Setelah terbit, laporan tidak dapat diubah dan dapat dilihat klien.</span></div></form>`}
+function bindReview(p){const f=$("#revForm");
+  const collect=terbitkan=>{const fd=new FormData(f),butir={};p.butir.forEach(b=>butir[b.kode]={status:fd.get("st_"+b.kode),catatan:fd.get("ct_"+b.kode)});return {butir,bahanCatatan:fd.get("bahanCatatan"),catatanUmum:fd.get("catatanUmum"),rekomendasi:fd.get("rekomendasi"),terbitkan}};
+  $("#saveDraft").onclick=async()=>{try{await post(`/api/pengajuan/${encodeURIComponent(p.id)}/review`,collect(false));$("#revMsg").innerHTML='<div class="okmsg">Draf tinjauan tersimpan.</div>';loadStats()}catch(e){$("#revMsg").innerHTML=`<div class="err">${esc(e.message)}</div>`}};
+  $("#publish").onclick=async()=>{if(!confirm("Terbitkan laporan pra-asesmen? Setelah terbit, laporan tidak dapat diubah."))return;
+    try{await post(`/api/pengajuan/${encodeURIComponent(p.id)}/review`,collect(true));location.hash="#laporan/"+encodeURIComponent(p.id)}catch(e){$("#revMsg").innerHTML=`<div class="err">${esc(e.message)}</div>`}};
+}
+
+/* ---------- Laporan ---------- */
+async function vLaporan(id){
+  let p;try{p=await api("/api/pengajuan/"+encodeURIComponent(id))}catch(e){V(`<div class="err">${esc(e.message)}</div>`);return}
+  if(!p.laporan){V(`<div class="err">Laporan untuk pengajuan ini belum terbit.</div>`);return}
+  loadStats();
+  const rv=p.review,docs=Object.fromEntries(p.berkas.map(d=>[d.id,d.nama])),ai=Object.fromEntries((p.ai?.hasil||[]).map(h=>[h.kode,h]));
+  const cnt=s=>Object.values(rv.butir).filter(b=>b.status===s).length;
+  V(`<div class="row noprint" style="justify-content:space-between"><a href="#p/${encodeURIComponent(p.id)}" style="font-size:.86rem;font-weight:600;text-decoration:none">← Kembali ke pengajuan</a><button class="btn primary" onclick="window.print()">Cetak / simpan PDF</button></div>
+  <article class="report">
+    <header><div><span class="eyebrow">LPH YHTB · Yayasan Halal Toyyib Barokah</span><h1>Laporan Pra-Asesmen Halal</h1><p style="color:var(--muted);font-size:.88rem">${esc(p.skemaLabel)}</p></div><div style="text-align:right"><span class="mono"><b>${esc(p.laporan.nomor)}</b></span><br><small style="color:var(--muted)">Terbit ${esc(p.laporan.terbit)}</small></div></header>
+    <dl class="kv"><dt>No. pengajuan</dt><dd class="mono">${esc(p.id)}</dd><dt>Pelaku usaha</dt><dd>${esc(p.pelakuUsaha)}</dd><dt>Produk</dt><dd>${esc(p.produk||"-")}</dd><dt>Tanggal pengajuan</dt><dd>${esc(p.dibuat)}</dd><dt>Dokumen diperiksa</dt><dd>${p.berkas.map(b=>esc(b.id+" "+b.nama)).join("<br>")}</dd><dt>Auditor</dt><dd>${esc(rv.auditorNama)}</dd></dl>
+    <div><h2>Ringkasan</h2><div class="score" style="margin-top:8px"><span class="big">${rv.skor}%</span><div style="flex:1"><div class="bar"><i style="width:${rv.skor}%"></i></div><div class="row" style="margin-top:6px;gap:8px">${Object.keys(STATUS).map(k=>cnt(k)?`<span class="pill ${STATUS[k][1]}">${STATUS[k][0]}: ${cnt(k)}</span>`:"").join("")}</div></div></div>
+      <p style="margin-top:10px"><b>Rekomendasi auditor:</b> ${esc(REKOM[rv.rekomendasi]||"-")}</p></div>
+    <div><h2>Hasil verifikasi per butir</h2><div class="table-wrap" style="margin-top:8px"><table><thead><tr><th>Butir</th><th>Status AI</th><th>Status auditor</th><th>Catatan auditor</th></tr></thead><tbody>${p.butir.map(b=>`<tr><td><b class="mono">${esc(b.kode)}</b> ${esc(b.judul)}</td><td>${pill(STATUS,ai[b.kode]?.status)}</td><td>${pill(STATUS,rv.butir[b.kode]?.status)}</td><td>${esc(rv.butir[b.kode]?.catatan||"-")}</td></tr>`).join("")}</tbody></table></div></div>
+    <div><h2>Bahan kritis</h2><div style="margin-top:8px">${bahanHtml(p.ai?.bahanKritis,docs)}</div>${rv.bahanCatatan?`<p style="margin-top:8px"><b>Catatan auditor:</b> ${esc(rv.bahanCatatan)}</p>`:""}</div>
+    ${rv.catatanUmum?`<div><h2>Catatan umum</h2><p style="margin-top:6px">${esc(rv.catatanUmum)}</p></div>`:""}
+    <p class="note">Laporan ini adalah hasil pra-asesmen dokumen dengan bantuan AI (${esc(p.ai?.dijawabOleh||"-")}) yang telah diverifikasi auditor. Laporan ini bukan sertifikat halal. Penetapan kehalalan produk dilakukan melalui audit lapangan dan sidang fatwa sesuai ketentuan BPJPH.</p>
+    <div class="sign"><div>Auditor,<div class="space"></div><b>${esc(rv.auditorNama)}</b><br><small style="color:var(--muted)">LPH YHTB</small></div></div>
+  </article>`);
+}
+
+/* ---------- Tanya AI ---------- */
+let history=[];
+function vTanya(){
+  V(head("Chat dengan rujukan","Tanya AI","Tanyakan layanan, persyaratan, alur, dan tim LPH YHTB. Jawaban disusun Qwen dari berkas referensi, dengan nomor rujukan ke halaman sumbernya.")+`
+  <div class="panel chat"><div class="msgs" id="msgs">${history.length?"":`<div class="suggest" id="suggest">${["Apa saja persyaratan dokumen untuk sertifikasi halal?","Bagaimana mekanisme pemeriksaan di LPH YHTB?","Berapa lama timeline fasilitasi sampai sidang fatwa?","Siapa saja senior auditornya?","Apa ruang lingkup dan wilayah kerjanya?"].map(q=>`<button class="chip">${q}</button>`).join("")}</div>`}</div>
+  <form class="composer" id="ask"><textarea id="q" rows="2" placeholder="Tulis pertanyaan… (Enter untuk kirim, Shift+Enter baris baru)" aria-label="Pertanyaan"></textarea><button class="btn primary" id="send">Kirim</button></form>
+  <div class="row" style="justify-content:space-between"><span class="note" style="padding:5px 10px">Riwayat percakapan hanya tersimpan di tab ini.</span><button class="btn sm" id="clear" type="button">Percakapan baru</button></div></div>`);
+  for(let i=0;i<history.length;i+=2){addMsg("user",esc(history[i].content));addMsg("bot",history[i+1].html)}
+  $("#msgs").onclick=e=>{const c=e.target.closest(".cite");if(c){const box=c.closest(".msg"),d=$("details",box);if(d)d.open=true;$$(".src",box).forEach(s=>s.classList.toggle("hl",s.dataset.n===c.dataset.n));return}const ch=e.target.closest(".chip");if(ch)ask(ch.textContent)};
+  $("#ask").onsubmit=e=>{e.preventDefault();const v=$("#q").value;$("#q").value="";ask(v)};
+  $("#q").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("#ask").requestSubmit()}};
+  $("#clear").onclick=()=>{history=[];vTanya()};
+}
+function md(text,n){let h=esc(text).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[^*])\*(?!\s)(.+?)\*/g,"$1<i>$2</i>");
+  h=h.replace(/\[(\d+)\]/g,(m,d)=>+d>=1&&+d<=n?`<button class="cite" data-n="${d}" title="Lihat sumber ${d}">${d}</button>`:m);
+  const out=[];let list=null;for(const line of h.split("\n")){const ul=line.match(/^\s*[-•*]\s+(.*)/),ol=line.match(/^\s*\d+[.)]\s+(.*)/);
+    if(ul||ol){const t=ul?"ul":"ol";if(!list||list.t!==t){list={t,items:[]};out.push(list)}list.items.push((ul||ol)[1]);continue}list=null;if(line.trim())out.push(line)}
+  return out.map(x=>typeof x==="string"?`<p>${x}</p>`:`<${x.t}>${x.items.map(i=>`<li>${i}</li>`).join("")}</${x.t}>`).join("")}
+function addMsg(role,html){const d=document.createElement("div");d.className="msg "+role;d.innerHTML=html;$("#msgs").append(d);d.scrollIntoView({block:"end",behavior:"smooth"});return d}
+function srcHtml(s,open){if(!s.length)return"";return `<details class="srcs" ${open?"open":""}><summary>${s.length} sumber rujukan</summary>${s.map(x=>`<div class="src" data-n="${x.no}"><b>[${x.no}]</b> ${esc(x.sumber)}<br><span style="color:var(--muted)">${esc(x.cuplikan)}</span></div>`).join("")}</details>`}
+async function ask(text){text=text.trim();if(!text)return;$("#suggest")?.remove();addMsg("user",esc(text));
+  const wait=addMsg("bot",'<span class="typing"><i></i><i></i><i></i></span> <small style="color:var(--muted)">Mencari di berkas referensi dan menyusun jawaban…</small>');$("#send").disabled=true;
+  try{const r=await post("/api/tanya",{pertanyaan:text,riwayat:history.map(({role,content})=>({role,content}))});
+    const html=md(r.jawaban,r.sumber.length)+srcHtml(r.sumber)+`<div class="meta"><span>Dijawab oleh <b>${esc(r.dijawabOleh)}</b></span></div>`;
+    history.push({role:"user",content:text},{role:"assistant",content:r.jawaban,html});wait.innerHTML=html;
+  }catch(e){wait.innerHTML=`<div class="err">${esc(e.message)}</div>`+(e.body?.sumber?.length?`<p style="margin-top:8px;font-size:.84rem">Potongan yang ditemukan tanpa AI:</p>`+srcHtml(e.body.sumber,true):"")}
+  $("#send").disabled=false}
+
+/* ---------- Pencarian ---------- */
+function vCari(){
+  V(head("Tanpa AI, langsung ke sumber","Pencarian referensi","Cari kata atau frasa di seluruh berkas referensi. Hasil diurutkan berdasarkan relevansi (BM25) dan menunjukkan halaman sumbernya.")+`
+  <div class="panel"><form class="row" id="sf"><input type="search" id="sq" placeholder="mis. auditor, NIB, sidang fatwa, laboratorium ISO 17025" style="flex:1;min-width:220px"><select id="ssk" style="width:auto"><option value="">Semua kategori</option><option value="umum">Umum</option><option value="dokumen">Kelengkapan dokumen</option><option value="sjph">SJPH</option></select><button class="btn primary">Cari</button></form><div id="sres"><p class="empty">Ketik kata kunci untuk mulai mencari.</p></div></div>`);
+  const hl=(t,q)=>{let h=esc(t);for(const w of q.toLowerCase().split(/\s+/).filter(w=>w.length>2))h=h.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),m=>`<mark>${m}</mark>`);return h};
+  $("#sf").onsubmit=async e=>{e.preventDefault();const q=$("#sq").value.trim();if(!q)return;$("#sres").innerHTML='<p class="empty">Mencari…</p>';
+    try{const r=await api(`/api/cari?q=${encodeURIComponent(q)}&skema=${$("#ssk").value}&k=15`);
+      $("#sres").innerHTML=r.hasil.length?`<p style="font-size:.84rem;color:var(--muted)">${r.hasil.length} hasil dari ${r.total} potongan.</p>`+r.hasil.map(x=>`<div class="hit"><div class="hit-head"><b>${esc(x.sumber)}</b><span class="mono">skor ${x.skor}</span></div><p>${hl(x.cuplikan,q)}</p><details><summary>Teks lengkap potongan</summary><pre>${hl(x.teks,q)}</pre></details></div>`).join(""):'<p class="empty">Tidak ada potongan yang cocok.</p>'}catch(err){$("#sres").innerHTML=`<div class="err">${esc(err.message)}</div>`}};
+}
+
+/* ---------- Admin: berkas referensi ---------- */
+const ST={antre:["Antre","p-mute"],mengindeks:["Mengindeks","p-info"],terindeks:["Terindeks","p-ok"],gagal:["Gagal","p-crit"]};
+function vReferensi(){
+  V(head("Admin","Berkas referensi","Berkas di sini menjadi sumber jawaban Tanya AI, hasil Pencarian, dan acuan pra-asesmen. Server mengubahnya jadi teks, memotongnya per halaman, lalu mengindeksnya.")+`
+  <form class="panel" id="refForm"><div class="panel-head"><h2>Unggah berkas referensi</h2></div>
+    <div class="grid-2"><label class="f">Judul<input type="text" name="judul" placeholder="mis. Keputusan Kepala BPJPH tentang kriteria SJPH"></label><label class="f">Versi / tahun<input type="text" name="versi" placeholder="mis. 2023"></label>
+      <label class="f">Jenis<select name="jenis"><option>Regulasi</option><option>Fatwa MUI</option><option>Pedoman / SOP internal</option><option>Checklist audit</option><option>Profil lembaga</option><option>Lainnya</option></select></label>
+      <label class="f">Kategori<select name="skema"><option value="umum">Umum (semua)</option><option value="dokumen">Kelengkapan dokumen</option><option value="sjph">Kriteria SJPH</option></select></label></div>
+    <div class="row"><span style="font-size:.84rem;font-weight:600">Dipakai untuk:</span><label class="row" style="gap:5px"><input type="checkbox" name="dipakai" value="tanya" checked> Tanya AI &amp; Pencarian</label><label class="row" style="gap:5px"><input type="checkbox" name="dipakai" value="pra" checked> Acuan pra-asesmen</label></div>
+    <div class="row"><input type="file" name="berkas" accept=".pdf,.docx,.txt,.md,.csv" required style="flex:1"><button class="btn primary">Unggah &amp; indeks</button></div><div id="refMsg"></div></form>
+  <div class="panel"><div class="panel-head"><h2>Berkas terindeks</h2><button class="btn sm" id="refReload" type="button">Muat ulang</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Berkas</th><th>Jenis</th><th>Kategori</th><th>Status</th><th>Potongan</th><th>Aksi</th></tr></thead><tbody id="refBody"></tbody></table></div></div>`);
+  $("#refReload").onclick=loadRefs;
+  $("#refForm").onsubmit=async e=>{e.preventDefault();$("#refMsg").innerHTML='<p class="note">Mengunggah…</p>';
+    try{await api("/api/admin/referensi",{method:"POST",body:new FormData(e.target)});e.target.reset();$("#refMsg").innerHTML='<div class="okmsg">Terunggah. Status indeks diperbarui di tabel.</div>';loadRefs()}catch(err){$("#refMsg").innerHTML=`<div class="err">${esc(err.message)}</div>`}};
+  $("#refBody").onclick=async e=>{const b=e.target.closest("[data-act]");if(!b)return;const id=b.dataset.id;
+    try{if(b.dataset.act==="aktif")await post(`/api/admin/referensi/${id}/aktif`,{aktif:b.dataset.on!=="true"});
+      if(b.dataset.act==="ulang")await post(`/api/admin/referensi/${id}/indeks-ulang`);
+      if(b.dataset.act==="hapus"){if(!confirm(`Hapus "${b.dataset.t}"? Berkas dan indeksnya ikut terhapus.`))return;await api(`/api/admin/referensi/${id}`,{method:"DELETE"})}
+      loadRefs()}catch(err){alert(err.message)}};
+  loadRefs();
+}
+async function loadRefs(){if(!$("#refBody"))return;const rows=await api("/api/admin/referensi");
+  $("#refBody").innerHTML=rows.length?rows.map(r=>`<tr><td><b>${esc(r.t)}</b>${r.seed?' <span class="pill p-info">bawaan</span>':""}<br><small style="color:var(--muted)">${esc(r.f)} · versi ${esc(r.v)} · ${esc(r.d)}${r.hal?` · ${r.hal} hal.`:""}</small>${r.err?`<div class="err" style="margin-top:6px">${esc(r.err)}</div>`:""}</td><td>${esc(r.j)}</td><td>${esc(SK_LABEL[r.sk]||r.sk)}<br><small style="color:var(--muted)">${r.use.map(u=>u==="pra"?"pra-asesmen":"tanya & cari").join(", ")}</small></td><td>${pill(ST,r.st)}${r.on?"":' <span class="pill p-mute">Nonaktif</span>'}</td><td class="mono">${r.ch}</td><td><div class="row" style="gap:6px"><button class="btn sm" data-act="aktif" data-id="${r.id}" data-on="${r.on}">${r.on?"Nonaktifkan":"Aktifkan"}</button><button class="btn sm" data-act="ulang" data-id="${r.id}">Indeks ulang</button><button class="btn sm" data-act="hapus" data-id="${r.id}" data-t="${esc(r.t)}">Hapus</button></div></td></tr>`).join(""):'<tr><td colspan="6" class="empty">Belum ada berkas referensi.</td></tr>';
+  if(rows.some(r=>r.st==="antre"||r.st==="mengindeks"))timer=setTimeout(loadRefs,1000);else loadStats()}
+
+/* ---------- Admin: pengguna ---------- */
+async function vPengguna(){
+  V(head("Admin","Pengguna","Kelola akun admin, auditor, dan klien. Akun klien terhubung dengan pengajuannya.")+`
+  <form class="panel" id="uForm"><h2>Tambah pengguna</h2><div class="grid-2">
+    <label class="f">Nama lengkap<input type="text" name="nama" required></label><label class="f">Nama pengguna<input type="text" name="username" required placeholder="huruf kecil, tanpa spasi"></label>
+    <label class="f">Peran<select name="peran"><option value="klien">Klien</option><option value="auditor">Auditor</option><option value="admin">Admin</option></select></label><label class="f"><span>Perusahaan <small>(untuk klien)</small></span><input type="text" name="perusahaan"></label>
+    <label class="f">Sandi awal<input type="password" name="password" required minlength="8" autocomplete="new-password"></label></div><div id="uMsg"></div><div><button class="btn primary">Tambah pengguna</button></div></form>
+  <div class="panel"><div class="table-wrap"><table><thead><tr><th>Nama</th><th>Nama pengguna</th><th>Peran</th><th>Perusahaan</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="uBody"></tbody></table></div>
+  <p class="note">Akun contoh (admin/admin123, auditor/auditor123, klien/klien123) dibuat otomatis untuk uji coba. Ganti sandinya atau nonaktifkan sebelum dipakai sungguhan.</p></div>`);
+  const load=async()=>{const rows=await api("/api/admin/pengguna");$("#uBody").innerHTML=rows.map(u=>`<tr><td><b>${esc(u.nama)}</b></td><td class="mono">${esc(u.username)}</td><td>${ROLE_LABEL[u.peran]}</td><td>${esc(u.perusahaan||"-")}</td><td>${u.aktif?'<span class="pill p-ok">Aktif</span>':'<span class="pill p-mute">Nonaktif</span>'}</td><td><div class="row" style="gap:6px"><button class="btn sm" data-act="aktif" data-id="${u.id}" data-on="${u.aktif}">${u.aktif?"Nonaktifkan":"Aktifkan"}</button><button class="btn sm" data-act="sandi" data-id="${u.id}" data-n="${esc(u.username)}">Ganti sandi</button></div></td></tr>`).join("")};
+  $("#uBody").onclick=async e=>{const b=e.target.closest("[data-act]");if(!b)return;
+    try{if(b.dataset.act==="aktif")await post(`/api/admin/pengguna/${b.dataset.id}`,{aktif:b.dataset.on!=="true"});
+      if(b.dataset.act==="sandi"){const pw=prompt(`Sandi baru untuk ${b.dataset.n} (minimal 8 karakter):`);if(!pw)return;await post(`/api/admin/pengguna/${b.dataset.id}`,{password:pw});alert("Sandi diganti.")}
+      load()}catch(err){alert(err.message)}};
+  $("#uForm").onsubmit=async e=>{e.preventDefault();try{await post("/api/admin/pengguna",Object.fromEntries(new FormData(e.target)));e.target.reset();$("#uMsg").innerHTML='<div class="okmsg">Pengguna ditambahkan.</div>';load()}catch(err){$("#uMsg").innerHTML=`<div class="err">${esc(err.message)}</div>`}};
+  load();
+}
+
+/* ---------- Admin: log ---------- */
+async function vLog(){
+  V(head("Admin","Log & status AI","Penyedia AI yang aktif, serta catatan setiap pertanyaan dan pra-asesmen beserta penyedia yang menjawab.")+`
+  <div class="panel"><h2>Penyedia AI</h2><div class="table-wrap"><table><thead><tr><th>Urutan</th><th>Penyedia</th><th>Peran</th><th>Model</th><th>Status</th></tr></thead><tbody id="provBody"></tbody></table></div>
+    <p class="note">Qwen adalah mesin utama. Atur lewat berkas <span class="mono">.env</span>: <span class="mono">DASHSCOPE_API_KEY</span> untuk Qwen API, atau <span class="mono">QWEN_BASE_URL=http://127.0.0.1:11434/v1</span> untuk Qwen lokal lewat Ollama. Claude dan ChatGPT hanya cadangan dan boleh dikosongkan.</p></div>
+  <div class="panel"><h2>Log aktivitas</h2><div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Jenis</th><th>Pengguna</th><th>Isi</th><th>Dijawab</th><th>Jejak penyedia</th><th>Durasi</th><th>Skor</th></tr></thead><tbody id="logBody"></tbody></table></div></div>`);
+  const [prov,rows]=await Promise.all([api("/api/status-ai"),api("/api/admin/log")]);
+  $("#provBody").innerHTML=prov.map(p=>`<tr><td>${p.urutan}</td><td><b>${esc(p.nama)}</b></td><td>${esc(p.peran)}</td><td class="mono">${esc(p.model||"-")}</td><td>${p.aktif?'<span class="pill p-ok">Aktif</span>':'<span class="pill p-mute">Nonaktif</span>'}</td></tr>`).join("");
+  $("#logBody").innerHTML=rows.length?rows.map(l=>`<tr><td class="mono">${esc(l.w)}</td><td>${l.jenis==="pra"?'<span class="pill p-info">Pra-asesmen</span>':'<span class="pill p-ok">Tanya</span>'}</td><td>${esc(l.u||"-")}</td><td>${esc(l.k)}</td><td>${esc(l.by)}</td><td style="font-size:.8rem">${esc(l.tr)}</td><td class="mono">${esc(l.dur)}</td><td class="mono">${l.sc==null?"-":l.sc+"%"}</td></tr>`).join(""):'<tr><td colspan="8" class="empty">Belum ada aktivitas.</td></tr>';
+}
+
+/* ---------- Mulai ---------- */
+(async()=>{try{const r=await fetch("/api/me");if(!r.ok)return showLogin();ME=await r.json();start()}catch(_){showLogin()}})();
+</script>
+</body>
+</html>

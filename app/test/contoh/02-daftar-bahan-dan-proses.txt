@@ -1,0 +1,13 @@
+DAFTAR PRODUK DAN BAHAN (CONTOH SIMULASI)
+
+Produk 1: Keripik Singkong Pedas
+Bahan baku: singkong segar (petani lokal Cibeber)
+Bahan tambahan: minyak goreng sawit (bersertifikat halal), garam beryodium, bumbu balado (bersertifikat halal)
+
+Produk 2: Nastar Nanas
+Bahan baku: tepung terigu (bersertifikat halal), mentega, gula halus, telur ayam
+Bahan tambahan: selai nanas buatan sendiri, gelatin (merek belum dicantumkan), perisa vanili
+
+PROSES PRODUKSI
+Diagram alir keripik: penerimaan singkong - pengupasan - pencucian - pengirisan - penggorengan - pembumbuan - pengemasan - penyimpanan.
+Diagram alir nastar: penimbangan bahan - pencampuran adonan - pengisian selai - pencetakan - pemanggangan - pendinginan - pengemasan toples.

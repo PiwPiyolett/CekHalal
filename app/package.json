@@ -1,0 +1,24 @@
+{
+  "name": "lph-yhtb",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LPH YHTB: platform RAG pra-asesmen halal (admin, auditor, klien) dengan Qwen",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "smoke": "node test/smoke.js",
+    "mock": "node test/mock-ai.js",
+    "mock-sim": "node test/jalankan-simulasi.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.12.0",
+    "express": "^4.21.2",
+    "mammoth": "^1.8.0",
+    "multer": "^2.0.0",
+    "openai": "^7.62.0",
+    "unpdf": "^1.9.1"
+  }
+}

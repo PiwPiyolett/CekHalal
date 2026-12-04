@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Secrets (copy app/.env.example to app/.env locally)
+.env
+*.env
+!*.env.example
+
+# Runtime data: users, client uploads, AI results, reports, logs
+app/data-runtime/
+app/data-simulasi/
+
+# Client-owned reference document (kept out of the public repo)
+app/data/seed/*.pdf
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

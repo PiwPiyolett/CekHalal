@@ -1,0 +1,21 @@
+[Unit]
+Description=LPH YHTB v2.0
+After=network.target ollama.service
+Wants=network-online.target
+
+[Service]
+User=lph
+Group=lph
+WorkingDirectory=/opt/lph-portal/app
+EnvironmentFile=/etc/lph-portal/lph.env
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/lph-portal
+
+[Install]
+WantedBy=multi-user.target

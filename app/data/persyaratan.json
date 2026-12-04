@@ -1,0 +1,29 @@
+{
+  "_catatan": "Ringkasan butir pemeriksaan ditulis sendiri untuk awal pemakaian, disusun dari daftar persyaratan di Company Profile LPH YHTB 2026 dan lima kriteria SJPH yang umum dipakai BPJPH. Ini bukan kutipan teks regulasi. LPH dapat mengubah, menambah, atau menghapus baris sesuai regulasi yang berlaku.",
+  "dokumen": {
+    "label": "Kelengkapan dokumen permohonan",
+    "keterangan": "Memeriksa apakah berkas pendaftaran pelaku usaha lengkap sebelum audit dokumen.",
+    "butir": [
+      { "kode": "D.1", "judul": "Surat permohonan", "persyaratan": "Ada surat permohonan sertifikasi halal dari pelaku usaha, bertanggal dan ditandatangani pihak yang berwenang." },
+      { "kode": "D.2", "judul": "Formulir pendaftaran", "persyaratan": "Formulir pendaftaran terisi: identitas pelaku usaha, alamat usaha, jenis produk, dan penanggung jawab." },
+      { "kode": "D.3", "judul": "Aspek legal (NIB)", "persyaratan": "Ada Nomor Induk Berusaha (NIB) yang masih berlaku dan sesuai dengan nama serta jenis usaha yang didaftarkan." },
+      { "kode": "D.4", "judul": "Dokumen penyelia halal", "persyaratan": "Ada penyelia halal yang ditunjuk, dengan identitas, surat penetapan, dan bukti kompetensi atau sertifikat pelatihan penyelia halal." },
+      { "kode": "D.5", "judul": "Daftar nama produk dan bahan", "persyaratan": "Ada daftar produk yang didaftarkan beserta seluruh bahan (bahan baku, bahan tambahan, bahan penolong) untuk tiap produk." },
+      { "kode": "D.6", "judul": "Proses pengolahan produk", "persyaratan": "Ada uraian atau diagram alir proses pengolahan produk dari penerimaan bahan sampai pengemasan dan penyimpanan." },
+      { "kode": "D.7", "judul": "Manual SJPH", "persyaratan": "Ada dokumen Sistem Jaminan Produk Halal (SJPH) yang dimiliki pelaku usaha." },
+      { "kode": "D.8", "judul": "Salinan sertifikat halal (pembaruan)", "persyaratan": "Untuk permohonan pembaruan, ada salinan sertifikat halal sebelumnya. Untuk permohonan baru, butir ini dinilai tidak berlaku dan cukup dicatat." },
+      { "kode": "D.9", "judul": "Izin edar (bila ada)", "persyaratan": "Bila produk wajib izin edar (misalnya PIRT atau BPOM MD), ada nomor atau salinan izin edar yang sesuai produk." }
+    ]
+  },
+  "sjph": {
+    "label": "Kriteria Sistem Jaminan Produk Halal (SJPH)",
+    "keterangan": "Audit dokumen terhadap lima kriteria SJPH untuk ruang lingkup makanan dan minuman.",
+    "butir": [
+      { "kode": "S.1", "judul": "Komitmen dan tanggung jawab", "persyaratan": "Ada kebijakan halal tertulis dari pimpinan, penetapan penyelia halal beserta tugasnya, serta bukti sosialisasi atau pelatihan halal bagi karyawan." },
+      { "kode": "S.2", "judul": "Bahan", "persyaratan": "Semua bahan yang dipakai jelas sumbernya dan didukung bukti kehalalan (sertifikat halal, bahan tidak kritis, atau keterangan pemasok). Tidak ada bahan dari babi, khamr, atau turunannya." },
+      { "kode": "S.3", "judul": "Proses produk halal (PPH)", "persyaratan": "Fasilitas, peralatan, penyimpanan, dan alur produksi bebas dari kontaminasi bahan haram atau najis, termasuk pemisahan bila ada fasilitas bersama." },
+      { "kode": "S.4", "judul": "Produk", "persyaratan": "Nama, bentuk, dan kemasan produk tidak mengarah pada sesuatu yang diharamkan dan tidak memakai nama atau simbol yang bertentangan dengan syariat." },
+      { "kode": "S.5", "judul": "Pemantauan dan evaluasi", "persyaratan": "Ada mekanisme pemantauan dan evaluasi SJPH (misalnya audit internal dan kaji ulang manajemen) serta tindakan atas ketidaksesuaian." }
+    ]
+  }
+}
